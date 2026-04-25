@@ -107,9 +107,10 @@ max_y<-100000
 bordercol <- "#0000007F"
 labelcex <- 1
 
-cexlab <- 1.45
-cexaxis <- 1.45
+cexlab <- 1.5
+cexaxis <- 1.5
 cexmain <- 2
+
 
 #, units = "in", res = 120
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/WolfcampTVDMap.png",
@@ -180,8 +181,7 @@ max_y<-100000
 bordercol <- "#0000007F"
 labelcex <- 1
 
-png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/ArtificialLiftMap.png",
-    width=1000, height=1000)
+png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/ArtificialLiftMap.png", width=1000, height=1000)
 
 plot(NA, NA, log = "xy",
      xlab="GLR (scf/STB)", ylab="Qliquid (STB/day)",
@@ -294,12 +294,12 @@ dev.off()
 
 #HorizontalLength#########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/CumulativeBOEperft@60MonthsvsTotalProppant.png",
-    width=1000, height=1000)
+    width=1500, height=1000)
 plot(NA, NA,
      xlab="Total Proppant, lbm/ft", ylab="Cumulative BOE/ft",
      xlim=c(0,max(TotalProppant/HorizontalLength)), ylim=c(0,max(First60BOE/HorizontalLength)),
      xaxs = "i", yaxs = "i",
-     main=paste0("Cumulative BOE @ 60 Months vs Total Proppant"),
+     main=paste0("Cumulative BOE/ft @ 60 Months vs Total Proppant"),
      cex.lab = cexlab,
      cex.axis = cexaxis,
      cex.main = cexmain)
@@ -312,12 +312,12 @@ dev.off()
 
 #HorizontalLength#########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/CumulativeBOEperft@60MonthsvsTotalFluid.png",
-    width=1000, height=1000)
+    width=1500, height=1000)
 plot(NA, NA,
      xlab="Total Fluid, bbl/ft", ylab="Cumulative BOE/ft",
      xlim=c(0,max(TotalFluid/HorizontalLength)), ylim=c(0,max(First60BOE/HorizontalLength)),
      xaxs = "i", yaxs = "i",
-     main=paste0("Cumulative BOE @ 60 Months vs Total Fluid"),
+     main=paste0("Cumulative BOE/ft @ 60 Months vs Total Fluid"),
      cex.lab = cexlab,
      cex.axis = cexaxis,
      cex.main = cexmain)
@@ -330,7 +330,7 @@ dev.off()
 
 ##########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/CumulativeBOE@60MonthsvsTotalProppant.png",
-    width=1000, height=1000)
+    width=1500, height=1000)
 plot(NA, NA,
      xlab="Total Proppant, lbm", ylab="Cumulative BOE",
      xlim=c(0,max(TotalProppant)), ylim=c(0,max(First60BOE)),
@@ -348,7 +348,7 @@ dev.off()
 
 ##########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/CumulativeBOE@60MonthsvsTotalFluid.png",
-    width=1000, height=1000)
+    width=1500, height=1000)
 plot(NA, NA,
      xlab="Total Fluid, bbl", ylab="Cumulative BOE",
      xlim=c(0,max(TotalFluid)), ylim=c(0,max(First60BOE)),
@@ -366,7 +366,7 @@ dev.off()
 
 ##########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/First60MonthsBOEperftvsTreatmentType.png",
-    width=1000, height=500)
+    width=1500, height=1000)
 data <- data.frame(
   First60BOE = First60BOE/HorizontalLength,
   TreatmentType = TreatmentType
@@ -377,6 +377,7 @@ boxplot(First60BOE ~ TreatmentType, data = data,
         xlab = "Treatment Type",
         ylab = "BOE/ft",
         col = "red",
+        las = 1,
         cex.lab = cexlab,
         cex.axis = cexaxis,
         cex.main = cexmain)
@@ -384,7 +385,7 @@ dev.off()
 
 ##########################################################################################################################################
 png(file="C:/Users/timot/OneDrive - Texas Tech University/Classes/Spring2026/PETR5381/Project Wolfcamp/Images/First60MonthsBOEvsTreatmentType.png",
-    width=1000, height=500)
+    width=1500, height=1000)
 data <- data.frame(
   First60BOE = First60BOE,
   TreatmentType = TreatmentType
